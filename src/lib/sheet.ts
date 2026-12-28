@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 import { readTurnos } from "@/lib/excel";
 
-export const SPREADSHEET_ID = "1MZt-VSsNu7tRRUGY_IgLwT4cFZ2NBWI0nyRlyzOAjVM";
+export const SPREADSHEET_ID = "1MZt-VSsNu7tRRUGY_IgLwT4cFZ2NBWi0nyRlyz0AjVM";
 export const SHEET_NAME = "HOJA CONECTADA CON KOMMO";
 
 export async function readConnectedSheet() {
