@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: carga-turnos
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: KOMMO_ACCESS_TOKEN
+        sync: false
+      - key: NODE_VERSION
+        value: "22"

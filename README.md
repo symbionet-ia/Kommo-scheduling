@@ -11,6 +11,16 @@ Lee la hoja **HOJA CONECTADA CON KOMMO** y cada fila crea un lead en el embudo *
 
 La lectura se detiene en la primera fila vacía.
 
+## Publicar en Render
+
+La app se publica como Web Service desde el repo `symbionet-ia/Kommo-scheduling`, rama `main`.
+
+- Build: `npm ci --include=dev && npm run build`
+- Start: `npm start`
+- Variable: `KOMMO_ACCESS_TOKEN`
+
+El token se carga en Render. No va en el repositorio.
+
 ## Correr en local
 
 ```bash
