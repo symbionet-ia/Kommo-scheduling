@@ -1,8 +1,8 @@
 # Kommo Scheduling
 
-Carga masiva de turnos desde un Excel hacia Kommo.
+Carga masiva de turnos desde la Google Sheet **ENVIO MASIVO DE TURNOS** hacia Kommo.
 
-Cada fila crea un lead en el embudo **Embudo turnos**, etapa **Leads Entrantes**, con el contacto y los campos que hoy completa la planilla:
+Lee la hoja **HOJA CONECTADA CON KOMMO** y cada fila crea un lead en el embudo **Embudo turnos**, etapa **Leads Entrantes**:
 
 - Nombre del contacto
 - Teléfono oficina
@@ -18,11 +18,11 @@ npm install
 npm run dev
 ```
 
-La app necesita la variable `KOMMO_ACCESS_TOKEN` con el token de larga duración de la integración privada. Sin ese token se puede leer el Excel, pero la carga a Kommo no se envía.
+La app necesita `KOMMO_ACCESS_TOKEN` con el token de larga duración de la integración privada. La Google Sheet tiene que poder abrirse con el enlace.
 
 ## Uso
 
 1. Abrí la página.
-2. Subí el `.xlsx`.
+2. Tocá **Leer planilla**.
 3. Revisá las filas.
 4. Cargalas en Kommo.

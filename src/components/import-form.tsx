@@ -11,8 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Table,
   TableBody,
@@ -50,7 +48,6 @@ type ImportResult = {
 export function ImportForm() {
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [statusText, setStatusText] = useState("Revisando la conexión con Kommo…");
-  const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [results, setResults] = useState<ImportResult[] | null>(null);
   const [error, setError] = useState("");
@@ -79,18 +76,15 @@ export function ImportForm() {
   );
 
   async function onPreview() {
-    if (!file) return;
     setBusy(true);
     setError("");
     setResults(null);
-    const form = new FormData();
-    form.set("file", file);
-    const response = await fetch("/api/preview", { method: "POST", body: form });
+    const response = await fetch("/api/preview", { method: "POST" });
     const body = await response.json();
     setBusy(false);
     if (!response.ok) {
       setPreview(null);
-      setError(body.error || "No pude leer el archivo.");
+      setError(body.error || "No pude leer la Google Sheet.");
       return;
     }
     setPreview(body);
@@ -120,8 +114,8 @@ export function ImportForm() {
         <p className="text-sm text-muted-foreground">Ecolink · Kommo</p>
         <h1 className="text-3xl font-semibold tracking-tight">Carga masiva de turnos</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Subí el Excel y cada fila entra en Embudo turnos, etapa Leads Entrantes,
-          con los mismos datos que hoy carga la planilla.
+          Lee la hoja HOJA CONECTADA CON KOMMO y cada fila entra en Embudo turnos,
+          etapa Leads Entrantes, con los mismos datos que hoy carga la planilla.
         </p>
       </div>
 
@@ -134,31 +128,16 @@ export function ImportForm() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Archivo</CardTitle>
+          <CardTitle>Planilla</CardTitle>
           <CardDescription>
-            La lectura usa la hoja con las columnas Zona, Nombre, Barrio,
-            Direccion, Depto, Telefono, Semana y Observaciones. Se detiene en la
-            primera fila vacía.
+            Lee ENVIO MASIVO DE TURNOS, hoja HOJA CONECTADA CON KOMMO. Se detiene
+            en la primera fila vacía.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <Label htmlFor="excel">Excel de turnos</Label>
-            <Input
-              id="excel"
-              type="file"
-              accept=".xlsx"
-              onChange={(event) => {
-                setFile(event.target.files?.[0] || null);
-                setPreview(null);
-                setResults(null);
-                setError("");
-              }}
-            />
-          </div>
           <div className="flex flex-wrap gap-2">
-            <Button onClick={onPreview} disabled={!file || busy}>
-              Ver filas
+            <Button onClick={onPreview} disabled={busy}>
+              Leer planilla
             </Button>
             <Button
               variant="outline"
