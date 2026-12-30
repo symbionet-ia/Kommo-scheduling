@@ -1,38 +1,22 @@
 # Kommo Scheduling
 
-Carga masiva de turnos desde la Google Sheet **ENVIO MASIVO DE TURNOS** hacia Kommo.
+Lee la pestaña **HOJA CONECTADA CON KOMMO** de la planilla de Google Sheets y crea un lead con su contacto por cada fila, en **Embudo turnos → Leads Entrantes**.
 
-Lee la hoja **HOJA CONECTADA CON KOMMO** y cada fila crea un lead en el embudo **Embudo turnos**, etapa **Leads Entrantes**:
+## Documentación
 
-- Nombre del contacto
-- Teléfono oficina
-- Semana, en el lead
-- Barrio, Direccion, Depto, Observaciones y Zona, en el contacto
+- [Guía de usuario](docs/guia-de-usuario.md): cómo completar la planilla, cargar turnos y resolver problemas frecuentes. También está disponible en `/guia` dentro de la aplicación.
+- [Documentación técnica](docs/documentacion-tecnica.md): arquitectura, integración con Kommo, API, despliegue y mantenimiento.
 
-La lectura se detiene en la primera fila vacía.
-
-## Publicar en Render
-
-La app se publica como Web Service desde el repo `symbionet-ia/Kommo-scheduling`, rama `main`.
-
-- Build: `npm ci --include=dev && npm run build`
-- Start: `npm start`
-- Variable: `KOMMO_ACCESS_TOKEN`
-
-El token se carga en Render. No va en el repositorio.
-
-## Correr en local
+## Inicio rápido
 
 ```bash
-npm install
+npm ci
+echo "KOMMO_ACCESS_TOKEN=tu_token" > .env
 npm run dev
 ```
 
-La app necesita `KOMMO_ACCESS_TOKEN` con el token de larga duración de la integración privada. La Google Sheet tiene que poder abrirse con el enlace.
+Abrí `http://localhost:3000`. Las cargas hechas en local crean leads reales en Kommo.
 
-## Uso
+## Producción
 
-1. Abrí la página.
-2. Tocá **Leer planilla**.
-3. Revisá las filas.
-4. Cargalas en Kommo.
+Se despliega en Render como Web Service desde la rama `main`, con la variable `KOMMO_ACCESS_TOKEN`. La configuración de referencia está en `render.yaml`.

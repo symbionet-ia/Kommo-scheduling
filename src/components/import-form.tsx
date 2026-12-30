@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -120,7 +120,18 @@ export function ImportForm() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8">
       <div className="flex flex-col gap-2">
-        <p className="text-sm text-muted-foreground">Ecolink · Kommo</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm text-muted-foreground">Ecolink · Kommo</p>
+          {/* New tab keeps the previewed rows and results on this page. */}
+          <a
+            href="/guia"
+            target="_blank"
+            rel="noreferrer"
+            className={buttonVariants({ variant: "outline" })}
+          >
+            Guía de usuario
+          </a>
+        </div>
         <h1 className="text-3xl font-semibold tracking-tight">Carga masiva de turnos</h1>
         <p className="max-w-2xl text-muted-foreground">
           Lee la hoja HOJA CONECTADA CON KOMMO y cada fila entra en Embudo turnos,

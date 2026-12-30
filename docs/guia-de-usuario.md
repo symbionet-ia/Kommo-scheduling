@@ -1,0 +1,105 @@
+# Guía de usuario: Carga masiva de turnos
+
+Esta herramienta pasa a Kommo los turnos que cargás en la planilla de Google Sheets. Por cada fila crea una tarjeta (lead) en **Embudo turnos**, en la etapa **Leads Entrantes**, con el contacto ya vinculado.
+
+La carga se hace solo cuando tocás **Cargar en Kommo**. Escribir en la planilla no envía nada desde esta herramienta.
+
+## 1. Antes de empezar
+
+Necesitás:
+
+- Permiso para editar la planilla **ENVIO MASIVO DE TURNOS**.
+- El enlace de la herramienta. Si no lo tenés, pedíselo a la persona responsable.
+- Acceso a Kommo para revisar las tarjetas creadas.
+
+## 2. Completar la planilla
+
+Usá únicamente la pestaña **HOJA CONECTADA CON KOMMO**, la primera de abajo a la izquierda. Las demás pestañas, como **Prueba**, no se leen.
+
+Empezá en la fila 2, justo debajo de los títulos, y cargá un turno por fila.
+
+| Columna | Título | Ejemplo | Dónde aparece en Kommo |
+| --- | --- | --- | --- |
+| A | Zona | 9A | Contacto, campo Zona |
+| B | Nombre | Ana Pérez | Nombre del contacto |
+| C | Barrio | Centro | Contacto, campo Barrio |
+| D | Direccion | Av. Siempre Viva 742 | Contacto, campo Direccion |
+| E | Depto | 3B | Contacto, campo Depto |
+| F | Telefono* | +5493510000000 | Contacto, Teléfono oficina |
+| G | Semana | 2 | Lead, campo Semana |
+| H | Observaciones | Tocar timbre | Contacto, campo Observaciones |
+
+### Reglas para completar
+
+- **Dejá los títulos de la fila 1 como están.** Si cambiás el nombre de alguno, la herramienta toma esa fila como un turno más.
+- **Respetá el orden de las columnas.** No las muevas, agregues ni borres, porque la herramienta reconoce cada dato por su posición. Lo que escribas desde la columna I en adelante se ignora.
+- **Conservá el nombre de la pestaña.**
+- **No dejes filas vacías.** La lectura termina en la primera fila vacía y todo lo que esté debajo queda afuera.
+- **Teléfono:** usá el formato `+549` seguido del código de área y el número, 13 dígitos en total. Las celdas de esa columna ya tienen el formato que agrega el `+`, así que alcanza con escribir los números. Otra aplicación depende de este formato.
+- **Semana:** elegí un valor de la lista desplegable (0, 1, 2, 3, 4, 11, 22, 33 o 44).
+- **Campos vacíos:** podés dejar vacíos los datos que no tengas, como Depto u Observaciones, y cargar direcciones incompletas. Esos campos quedan igual en Kommo. La herramienta no controla que los datos estén completos.
+- **Pegá valores.** Si copiás desde otra planilla, usá **Pegado especial → Solo valores** (Ctrl+Shift+V). Así conservás el formato del teléfono y evitás traer fórmulas, que pueden leerse mal.
+- **Máximo:** 500 filas por carga.
+
+## 3. Cargar los turnos en Kommo
+
+1. Abrí la herramienta. Si nadie la usó en un rato, puede tardar alrededor de un minuto en abrir.
+2. Verificá que arriba diga **Cuenta conectada**.
+3. Tocá **Leer planilla**. Este paso solo muestra los datos y todavía no envía nada.
+4. Revisá la tabla. Confirmá que la cantidad de filas listas para cargar sea la que esperás y que los teléfonos empiecen con `+`. Si algo está mal, corregilo en la planilla y volvé a tocar **Leer planilla**.
+5. Tocá **Cargar en Kommo** una sola vez y esperá a que termine. Mientras trabaja, los botones quedan deshabilitados.
+6. Revisá la sección **Resultado**, debajo de la tabla.
+
+La herramienta envía exactamente lo que ves en la tabla. Si cambiaste la planilla después de leerla, tocá **Leer planilla** de nuevo antes de cargar.
+
+## 4. Revisar el resultado
+
+Arriba del resultado vas a ver un mensaje como **3 de 3 filas quedaron en Kommo**. Debajo hay una línea por cada fila:
+
+- **Fila 2 · Lead 12345678:** la fila se cargó. El número identifica la tarjeta en Kommo.
+- **Lead 12345678 · Kommo la unió con una tarjeta existente:** Kommo combinó esa fila con una tarjeta que ya tenía.
+- **Fila 3 · Kommo no devolvió esta fila:** Kommo no confirmó esa fila. Buscala en Kommo antes de volver a enviarla.
+
+En Kommo, abrí **Embudo turnos** y mirá **Leads Entrantes**. La tarjeta aparece con un título automático, del estilo `Lead #12345678`, y adentro está el contacto con sus datos. Si una automatización de Kommo la movió, buscala en las otras etapas o por el nombre o el teléfono del contacto.
+
+## 5. Evitar duplicados
+
+**La herramienta no recuerda qué filas ya enviaste.** Cada vez que tocás **Cargar en Kommo**, vuelve a mandar todas las filas de la tabla, aunque las hayas cargado antes.
+
+Después de cada carga exitosa:
+
+1. Borrá el contenido de las filas cargadas en **HOJA CONECTADA CON KOMMO**, sin tocar los títulos. Seleccioná las celdas y apretá Suprimir, así se conserva el formato. Si querés guardar un registro, copialas antes a otra pestaña.
+2. Recargá la página de la herramienta para vaciar la tabla.
+
+Si solo se cargaron algunas filas, dejá en la planilla únicamente las que faltan, empezando desde la fila 2, y repetí el proceso.
+
+Coordiná con el equipo para que dos personas no carguen las mismas filas al mismo tiempo.
+
+## 6. Problemas frecuentes
+
+| Qué ves | Qué hacer |
+| --- | --- |
+| No puedo editar la planilla | Fijate con qué cuenta de Google entraste. Si es la correcta, pedí acceso de edición. |
+| **Falta el token de Kommo** | Avisá a la persona responsable. Podés leer la planilla, pero **Cargar en Kommo** queda deshabilitado. |
+| **No pude conectar con Kommo** | Recargá la página. Si sigue, pasale el mensaje completo a la persona responsable. |
+| **Kommo rechazó el token** | Avisá a la persona responsable. Hay que renovar el acceso a Kommo. |
+| **No encontré estos campos en Kommo**, **No encontré el embudo** o **No encontré la etapa** | Alguien cambió la configuración de Kommo. Avisá a la persona responsable. |
+| **No pude leer la Google Sheet** | Esperá un momento y probá de nuevo. Si sigue, avisá a la persona responsable. |
+| **No encontré la hoja** | Revisá que la pestaña se llame exactamente `HOJA CONECTADA CON KOMMO`. |
+| **Esta hoja no tiene filas para cargar** | Revisá que la fila 2 tenga datos. |
+| Faltan filas en la tabla | Buscá una fila vacía en el medio, subí las filas de abajo y volvé a leer. |
+| La fila 1 de la tabla tiene los títulos | Dejá los títulos exactamente como en la tabla de la sección 2. |
+| Un teléfono aparece sin `+` | Copiá el formato de otra celda de esa columna con el pincel de formato y revisá que el número esté escrito sin espacios ni guiones. |
+| Aparece `[object Object]` o una fecha rara | Reemplazá esa celda por su valor escrito a mano. |
+| **Esta carga admite hasta 500 filas** | Dividí la carga en tandas de hasta 500 filas. |
+| Otro mensaje en rojo después de tocar **Cargar en Kommo** | Revisá en Kommo qué se creó antes de reintentar. En cargas de más de 50 filas puede haberse creado una parte. Si el error sigue, mandáselo a la persona responsable. |
+| Los botones quedan bloqueados o la página no responde | Recargá la página. Si estabas cargando, revisá en Kommo qué se creó antes de volver a enviar. |
+| Una fila figura como cargada pero no la ves en Kommo | Buscá en Kommo por el número de lead, el nombre o el teléfono. Si no aparece, pasale el número de lead a la persona responsable. |
+| Se crearon tarjetas duplicadas | Borralas desde Kommo. La herramienta no puede deshacer una carga. |
+| Aparecen tarjetas sin haber tocado **Cargar en Kommo** | Avisá a la persona responsable. Puede seguir activo el widget anterior de Google Sheets. |
+
+## 7. Cuidados
+
+- La planilla tiene datos personales de clientes. No la compartas fuera del equipo.
+- No cambies la configuración para compartir la planilla. La herramienta necesita poder abrirla con el enlace.
+- La herramienta no pide contraseña. No compartas su enlace con personas ajenas al equipo.
