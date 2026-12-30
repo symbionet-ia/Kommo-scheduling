@@ -128,6 +128,7 @@ Se usa `.xlsx` y no `.csv` porque el `+` del teléfono viene del formato de celd
 - Convierte cada celda a texto y recorta espacios.
 - Si la celda es numérica y su formato empieza con `+`, antepone `+`. Un formato con comillas (`"+"#`) no se reconoce.
 - `rowNumber` es el número de fila en la planilla.
+- Formatos esperados en la planilla: `@` (texto sin formato) en A a E y H, `+#` en F y formato automático con lista desplegable en G. El detalle para usuarios está en la guía de usuario.
 - No valida campos obligatorios ni formatos.
 
 ## Integración con Kommo
@@ -314,5 +315,5 @@ La aplicación no escribe logs propios. Los errores se devuelven en la respuesta
 - **Cargas parciales.** Un error en un lote posterior al primero oculta qué filas ya se crearon.
 - **Errores de red en la interfaz.** Los `fetch` no tienen `try/catch`; si falla la conexión, los botones quedan deshabilitados hasta recargar.
 - **Planilla accesible por enlace** y su ID está en el código de un repositorio público.
-- **Celdas con fórmulas o fechas.** Una fórmula cuyo resultado es `0` o vacío se lee como `[object Object]` y no cuenta como celda vacía. Las fórmulas numéricas pierden el `+` del formato. Las fechas se convierten al texto largo de `Date`.
+- **Celdas con fórmulas o fechas.** Una fórmula cuyo resultado es `0` o vacío se lee como `[object Object]` y no cuenta como celda vacía. Las fórmulas numéricas pierden el `+` del formato. Esto afecta a teléfonos escritos a mano con `+`, que Google Sheets puede guardar como `=549...`. Las fechas se convierten al texto largo de `Date`.
 - **Sin tests automatizados.**
