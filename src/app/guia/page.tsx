@@ -49,7 +49,7 @@ function Block({ block }: { block: GuideBlock }) {
         );
       }
       return (
-        <h3 id={block.id} className="mt-4 text-lg font-medium">
+        <h3 id={block.id} className="mt-4 scroll-mt-6 text-lg font-medium">
           {block.text}
         </h3>
       );
@@ -107,7 +107,10 @@ function Block({ block }: { block: GuideBlock }) {
 export default function GuidePage() {
   const blocks = readGuide();
   const sections = blocks.flatMap((block) =>
-    block.type === "heading" && block.level === 2 ? [block] : [],
+    block.type === "heading" &&
+    (block.level === 2 || block.id === "formato-de-cada-columna")
+      ? [block]
+      : [],
   );
   const firstSection = blocks.findIndex(
     (block) => block.type === "heading" && block.level === 2,

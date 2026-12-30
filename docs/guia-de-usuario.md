@@ -75,7 +75,7 @@ La herramienta manda a Kommo lo que hay en cada celda, sin corregirlo. Por eso c
 
 ### F · Telefono*
 
-- Escribí **solo los 13 números, todos juntos y sin el `+`**: `5493510000000`. La planilla agrega el `+` y muestra `+5493510000000`.
+- Escribí **solo los 13 números, todos juntos y sin el signo +**: `5493510000000`. La planilla agrega el `+` y muestra `+5493510000000`.
 - El número se arma así: `54` (Argentina) + `9` (celular) + código de área sin el 0 + número sin el 15. Entre el código de área y el número tiene que haber 10 dígitos. Por ejemplo, el celular `0351 15 000-0000` se escribe `5493510000000`.
 - Cargá un solo teléfono por celda. Si hay otro, anotalo en Observaciones.
 - Después de escribirlo, seleccioná la celda y mirá la barra de arriba de la planilla. Si aparece un `=` delante del número, borralo y volvé a escribirlo sin el `+`. Con ese `=`, el teléfono llega a Kommo sin el `+`, aunque en la planilla se vea bien.
