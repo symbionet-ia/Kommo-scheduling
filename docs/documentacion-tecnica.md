@@ -128,7 +128,7 @@ Se usa `.xlsx` y no `.csv` porque el `+` del teléfono viene del formato de celd
 - Convierte cada celda a texto y recorta espacios.
 - Si la celda es numérica y su formato empieza con `+`, antepone `+`. Un formato con comillas (`"+"#`) no se reconoce.
 - `rowNumber` es el número de fila en la planilla.
-- Formatos esperados en la planilla: `@` (texto sin formato) en A a E y H, `+#` en F y formato automático con lista desplegable en G. El detalle para usuarios está en la guía de usuario.
+- Formatos predominantes en la planilla, que se conservan sin cambios por pedido del negocio: `@` en A, C, D y E; automático en B; `+#` en F; automático con lista desplegable en G; contabilidad en H, con algunas celdas en otros formatos.
 - No valida campos obligatorios ni formatos.
 
 ## Integración con Kommo

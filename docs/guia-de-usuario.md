@@ -18,101 +18,63 @@ Usá únicamente la pestaña **HOJA CONECTADA CON KOMMO**, la primera de abajo a
 
 Empezá en la fila 2, justo debajo de los títulos, y cargá un turno por fila.
 
-| Columna | Título | Cómo se ve | Dónde aparece en Kommo |
+| Columna | Título | Ejemplo | Dónde aparece en Kommo |
 | --- | --- | --- | --- |
 | A | Zona | 9A | Contacto, campo Zona |
 | B | Nombre | Ana Pérez | Nombre del contacto |
-| C | Barrio | Nueva Córdoba | Contacto, campo Barrio |
-| D | Direccion | Av. Hipólito Yrigoyen 500, Córdoba | Contacto, campo Direccion |
-| E | Depto | Dpto 3B | Contacto, campo Depto |
+| C | Barrio | Centro | Contacto, campo Barrio |
+| D | Direccion | Av. Siempre Viva 742 | Contacto, campo Direccion |
+| E | Depto | 3B | Contacto, campo Depto |
 | F | Telefono* | +5493510000000 | Contacto, Teléfono oficina |
 | G | Semana | 2 | Lead, campo Semana |
 | H | Observaciones | Tocar timbre | Contacto, campo Observaciones |
 
 ### Formato de cada columna
 
-La herramienta manda a Kommo lo que hay en cada celda, sin corregirlo. Por eso conviene respetar estos formatos. Todos los ejemplos son inventados.
+Las celdas de la planilla ya tienen su formato configurado. Dejalo como está y completá cada columna de esta manera. Los ejemplos son inventados y siguen el estilo de las filas que se cargan habitualmente.
 
-| Columna | Qué escribir | Formato de celda en Google Sheets |
+| Columna | Cómo se completa | Formato de celda en la planilla |
 | --- | --- | --- |
 | A · Zona | `9A` | Texto sin formato |
-| B · Nombre | `Ana Pérez` | Texto sin formato |
+| B · Nombre | `Ana Pérez` | Automático |
 | C · Barrio | `Nueva Córdoba` | Texto sin formato |
-| D · Direccion | `Av. Hipólito Yrigoyen 500, Córdoba` | Texto sin formato |
-| E · Depto | `Dpto 3B` | Texto sin formato |
-| F · Telefono* | `5493510000000` | Formato de número personalizado `+#` |
-| G · Semana | `2` | Automático, con la lista desplegable |
-| H · Observaciones | `Tocar timbre` | Texto sin formato |
+| D · Direccion | `Av. Hipólito Yrigoyen 500, X5000 Córdoba, Argentina` | Texto sin formato |
+| E · Depto | `dpto B` | Texto sin formato |
+| F · Telefono* | `+5493510000000` | Número personalizado `+#` |
+| G · Semana | `2` | Automático, con lista desplegable |
+| H · Observaciones | `Tocar timbre` | El que ya tiene la planilla |
 
 ### A · Zona
 
-- Escribí el código de la zona con el número y la letra en mayúscula, todo junto: `9A`, `9B`.
-- Evitá espacios, guiones o palabras de más, como `9 A`, `9-A` o `Zona 9A`.
-- Cargá una sola zona por fila.
+Código de la zona, formado por un número y una letra, por ejemplo `9A` o `9B`.
 
 ### B · Nombre
 
-- Escribí el nombre y el apellido del contacto: `Ana Pérez`.
-- Si hace falta, podés sumar la empresa o una aclaración, separada con una barra o entre paréntesis: `Ana Pérez / EMPRESA SA` o `Ana Pérez (o Juan Gómez)`.
-- Todo lo que escribas acá pasa a ser el nombre del contacto en Kommo.
+Nombre del contacto, por ejemplo `Ana Pérez`. Puede incluir la empresa o una aclaración, como `Ana Pérez / EMPRESA SA`, `Ana Pérez - EMPRESA` o `Ana Pérez (o Juan Gómez)`.
 
 ### C · Barrio
 
-- Escribí el nombre del barrio: `Nueva Córdoba`.
-- Si hace falta aclarar la localidad o la zona, sumala después de un guion: `Barrio Ejemplo - La Calera`.
-- Escribí cada barrio siempre de la misma manera, para que sea fácil encontrarlo en Kommo.
+Nombre del barrio, por ejemplo `Nueva Córdoba`. Puede incluir la localidad o la zona, como `Barrio Ejemplo - La Calera`.
 
 ### D · Direccion
 
-- Escribí la calle y la altura, y si la tenés, la ciudad: `Av. Hipólito Yrigoyen 500, Córdoba`.
-- También sirve la dirección copiada de Google Maps o un código de ubicación de Maps, como `JPW3+Q2J Córdoba`.
-- Si no tenés la dirección completa, cargá lo que sepas. El departamento, la manzana y el lote van en la columna E.
+Dirección de la visita, por ejemplo `Av. Hipólito Yrigoyen 500, X5000 Córdoba, Argentina`. También se aceptan direcciones incompletas, el nombre del barrio o un código de ubicación de Google Maps, como `JPW3+Q2J Córdoba`.
 
 ### E · Depto
 
-- Escribí el dato que ubica la vivienda dentro de la dirección: `Dpto 3B`, `Dúplex A`, `Mza 12 Lote 5`.
-- Si no corresponde o no lo sabés, dejá la celda vacía. Evitá poner `-`, `0` o `no tiene`, porque eso se carga tal cual en Kommo.
+Departamento, dúplex o manzana y lote, por ejemplo `dpto B`, `duplex A` o `Mza 12 Lote 5`. Es opcional y puede quedar vacío.
 
 ### F · Telefono*
 
-- Escribí **solo los 13 números, todos juntos y sin el signo +**: `5493510000000`. La planilla agrega el `+` y muestra `+5493510000000`.
-- El número se arma así: `54` (Argentina) + `9` (celular) + código de área sin el 0 + número sin el 15. Entre el código de área y el número tiene que haber 10 dígitos. Por ejemplo, el celular `0351 15 000-0000` se escribe `5493510000000`.
-- Cargá un solo teléfono por celda. Si hay otro, anotalo en Observaciones.
-- Después de escribirlo, seleccioná la celda y mirá la barra de arriba de la planilla. Si aparece un `=` delante del número, borralo y volvé a escribirlo sin el `+`. Con ese `=`, el teléfono llega a Kommo sin el `+`, aunque en la planilla se vea bien.
-
-| Incorrecto | Por qué |
-| --- | --- |
-| `3510000000` | Falta el `549` del principio. |
-| `54903510000000` | Sobra el 0 del código de área. |
-| `549351150000000` | Sobra el 15. |
-| `54 9 351 000-0000` | Tiene espacios y un guion. |
-| `+5493510000000` escrito a mano | Google Sheets puede guardarlo con un `=` adelante y el `+` se pierde al cargar. |
-| `5493510000000 / 5493510000001` | Hay dos teléfonos en la misma celda. |
+Teléfono con el signo `+` y 13 dígitos: `549`, el código de área y el número, por ejemplo `+5493510000000`. Las celdas de esta columna ya tienen el formato que muestra el `+`.
 
 ### G · Semana
 
-- Elegí el número de la lista desplegable: 0, 1, 2, 3, 4, 11, 22, 33 o 44.
-- Va un solo número, sin texto. Usá `2` y evitá formas como `Semana 2` o `2 y 3`.
+Uno de los números de la lista desplegable: 0, 1, 2, 3, 4, 11, 22, 33 o 44.
 
 ### H · Observaciones
 
-- Escribí en texto libre las indicaciones para la visita o la facturación: `Tocar timbre dos veces`.
-- Si no hay nada para aclarar, dejá la celda vacía.
-- Evitá empezar con `=`, `+` o `-`, porque Google Sheets puede tomarlo como una fórmula.
-- Si anotás una fecha, acompañala con texto, por ejemplo `Visitar el 15/03`. Una fecha sola puede llegar a Kommo con otro formato.
-
-### Cómo revisar o corregir el formato de una celda
-
-El formato de celda es la configuración que le dice a Google Sheets cómo tratar lo que escribís. Casi toda la planilla ya está preparada, pero algunas celdas, sobre todo en Observaciones, tienen otro formato. Si un dato se ve raro, corregilo así:
-
-1. Seleccioná las celdas, sin incluir los títulos de la fila 1.
-2. Abrí el menú **Formato → Número**.
-3. Para las columnas A, B, C, D, E y H, elegí **Texto sin formato**.
-4. Para la columna F, elegí **Formato de número personalizado**, escribí `+#` y tocá **Aplicar**.
-5. Para la columna G, elegí **Automático**. Si falta la lista desplegable, copiá una celda de esa columna que la tenga y usá **Pegado especial → Solo validación de datos**.
-6. Si el dato ya estaba escrito y se había transformado, borralo y escribilo de nuevo.
-
-El texto sin formato evita que Google Sheets cambie lo que escribís. Por ejemplo, impide que `1/2` se convierta en una fecha o que `02` pierda el cero.
+Texto libre con indicaciones sobre la visita o la facturación. Es opcional y puede quedar vacío.
 
 ### Reglas para completar
 
@@ -120,7 +82,8 @@ El texto sin formato evita que Google Sheets cambie lo que escribís. Por ejempl
 - **Respetá el orden de las columnas.** No las muevas, agregues ni borres, porque la herramienta reconoce cada dato por su posición. Lo que escribas desde la columna I en adelante se ignora.
 - **Conservá el nombre de la pestaña.**
 - **No dejes filas vacías.** La lectura termina en la primera fila vacía y todo lo que esté debajo queda afuera.
-- **Teléfono:** respetá siempre el formato de la columna F. Otra aplicación depende de que llegue como `+549` seguido de 10 dígitos.
+- **Teléfono:** usá el formato `+549` seguido del código de área y el número, 13 dígitos en total. Las celdas de esa columna ya tienen el formato que agrega el `+`, así que alcanza con escribir los números. Otra aplicación depende de este formato.
+- **Semana:** elegí un valor de la lista desplegable (0, 1, 2, 3, 4, 11, 22, 33 o 44).
 - **Campos vacíos:** podés dejar vacíos los datos que no tengas, como Depto u Observaciones, y cargar direcciones incompletas. Esos campos quedan igual en Kommo. La herramienta no controla que los datos estén completos.
 - **Pegá valores.** Si copiás desde otra planilla, usá **Pegado especial → Solo valores** (Ctrl+Shift+V). Así conservás el formato del teléfono y evitás traer fórmulas, que pueden leerse mal.
 - **Máximo:** 500 filas por carga.
@@ -173,7 +136,7 @@ Coordiná con el equipo para que dos personas no carguen las mismas filas al mis
 | **Esta hoja no tiene filas para cargar** | Revisá que la fila 2 tenga datos. |
 | Faltan filas en la tabla | Buscá una fila vacía en el medio, subí las filas de abajo y volvé a leer. |
 | La fila 1 de la tabla tiene los títulos | Dejá los títulos exactamente como en la tabla de la sección 2. |
-| Un teléfono aparece sin `+` | Seleccioná la celda. Si en la barra de arriba aparece un `=`, borralo y escribí solo los números. Si no, aplicá el formato `+#` como se explica en la sección 2. |
+| Un teléfono aparece sin `+` | Copiá el formato de otra celda de esa columna con el pincel de formato y revisá que el número esté escrito sin espacios ni guiones. |
 | Aparece `[object Object]` o una fecha rara | Reemplazá esa celda por su valor escrito a mano. |
 | **Esta carga admite hasta 500 filas** | Dividí la carga en tandas de hasta 500 filas. |
 | Otro mensaje en rojo después de tocar **Cargar en Kommo** | Revisá en Kommo qué se creó antes de reintentar. En cargas de más de 50 filas puede haberse creado una parte. Si el error sigue, mandáselo a la persona responsable. |
