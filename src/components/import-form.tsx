@@ -47,6 +47,7 @@ type ImportResult = {
 
 export function ImportForm() {
   const [configured, setConfigured] = useState<boolean | null>(null);
+  const [statusTitle, setStatusTitle] = useState("Conexión con Kommo");
   const [statusText, setStatusText] = useState("Revisando la conexión con Kommo…");
   const [preview, setPreview] = useState<Preview | null>(null);
   const [results, setResults] = useState<ImportResult[] | null>(null);
@@ -58,6 +59,13 @@ export function ImportForm() {
       .then(async (response) => {
         const body = await response.json();
         setConfigured(Boolean(body.configured) && !body.error);
+        setStatusTitle(
+          body.error
+            ? "No pude conectar con Kommo"
+            : body.configured
+              ? "Cuenta conectada"
+              : "Falta el token de Kommo",
+        );
         setStatusText(
           body.error ||
             body.message ||
@@ -66,6 +74,7 @@ export function ImportForm() {
       })
       .catch(() => {
         setConfigured(false);
+        setStatusTitle("No pude conectar con Kommo");
         setStatusText("No pude revisar la conexión con Kommo.");
       });
   }, []);
@@ -120,9 +129,7 @@ export function ImportForm() {
       </div>
 
       <Alert>
-        <AlertTitle>
-          {configured ? "Cuenta conectada" : "Falta el token de Kommo"}
-        </AlertTitle>
+        <AlertTitle>{statusTitle}</AlertTitle>
         <AlertDescription>{statusText}</AlertDescription>
       </Alert>
 

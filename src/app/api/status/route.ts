@@ -1,6 +1,9 @@
+import { connection } from "next/server";
 import { kommoConfigured, loadFieldMap } from "@/lib/kommo";
 
 export async function GET() {
+  await connection();
+
   if (!kommoConfigured()) {
     return Response.json({
       configured: false,

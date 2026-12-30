@@ -2,6 +2,8 @@ const SUBDOMAIN = "somosecolinkcomar";
 const PIPELINE_NAME = "Embudo turnos";
 const PIPELINE_ID = 8618663;
 const STATUS_NAMES = ["Leads Entrantes", "Incoming leads"];
+const INCOMING_STATUS_TYPE = 1;
+const FORM_PAGE = "https://docs.google.com/spreadsheets/";
 
 export type TurnoRow = {
   rowNumber: number;
@@ -26,6 +28,7 @@ type KommoField = {
 type FieldMap = {
   pipelineId: number;
   statusId: number;
+  incoming: boolean;
   semanaFieldId: number;
   phoneFieldId: number;
   phoneEnum: { enum_id?: number; enum_code?: string };
@@ -36,10 +39,37 @@ type FieldMap = {
     observaciones: number;
     zona: number;
   };
+  fieldTypes: Record<number, string>;
 };
 
 function token() {
-  return process.env.KOMMO_ACCESS_TOKEN?.trim() || "";
+  return (process.env.KOMMO_ACCESS_TOKEN || "").trim().replace(/^Bearer\s+/i, "");
+}
+
+type KommoError = {
+  detail?: unknown;
+  title?: unknown;
+  "validation-errors"?: {
+    errors?: { path?: string; detail?: string }[];
+  }[];
+};
+
+function errorMessage(status: number, body: unknown) {
+  if (status === 401) {
+    return "Kommo rechazó el token. Revisá que KOMMO_ACCESS_TOKEN sea el token de larga duración completo y que no haya vencido.";
+  }
+  if (!body || typeof body !== "object") return `Kommo respondió ${status}`;
+  const error = body as KommoError;
+  const detail = String(error.detail || error.title || `Kommo respondió ${status}`);
+  const groups = Array.isArray(error["validation-errors"])
+    ? error["validation-errors"]
+    : [];
+  const problems = groups
+    .flatMap((group) => group.errors || [])
+    .map((item) => `${item.path}: ${item.detail}`);
+  return problems.length > 0
+    ? `${detail} (${[...new Set(problems)].slice(0, 5).join("; ")})`
+    : detail;
 }
 
 export function kommoConfigured() {
@@ -74,11 +104,7 @@ async function kommoFetch(path: string, init?: RequestInit) {
   }
 
   if (!response.ok) {
-    const detail =
-      typeof body === "object" && body && "detail" in body
-        ? String((body as { detail: unknown }).detail)
-        : `Kommo respondió ${response.status}`;
-    throw new Error(detail);
+    throw new Error(errorMessage(response.status, body));
   }
 
   return body;
@@ -94,7 +120,25 @@ function normalize(value: string) {
 
 function findField(fields: KommoField[], names: string[]) {
   const wanted = names.map(normalize);
-  return fields.find((field) => wanted.includes(normalize(field.name)));
+  return (
+    fields.find((field) => names.includes(field.name.trim())) ||
+    fields.find((field) => wanted.includes(normalize(field.name)))
+  );
+}
+
+async function loadFields(entity: "leads" | "contacts") {
+  const fields: KommoField[] = [];
+  for (let page = 1; page <= 10; page += 1) {
+    const body = (await kommoFetch(
+      `/${entity}/custom_fields?limit=250&page=${page}`,
+    )) as {
+      _page_count?: number;
+      _embedded?: { custom_fields?: KommoField[] };
+    } | null;
+    fields.push(...(body?._embedded?.custom_fields || []));
+    if (!body?._page_count || page >= body._page_count) break;
+  }
+  return fields;
 }
 
 function phoneEnum(field: KommoField) {
@@ -114,7 +158,7 @@ export async function loadFieldMap(): Promise<FieldMap> {
       pipelines?: {
         id: number;
         name: string;
-        _embedded?: { statuses?: { id: number; name: string }[] };
+        _embedded?: { statuses?: { id: number; name: string; type?: number }[] };
       }[];
     };
   };
@@ -128,25 +172,19 @@ export async function loadFieldMap(): Promise<FieldMap> {
     throw new Error("No encontré el embudo Embudo turnos.");
   }
 
-  const status = (pipeline._embedded?.statuses || []).find((item) =>
-    STATUS_NAMES.some((name) => normalize(item.name) === normalize(name)),
-  );
+  const statuses = pipeline._embedded?.statuses || [];
+  const status =
+    statuses.find((item) => item.type === INCOMING_STATUS_TYPE) ||
+    statuses.find((item) =>
+      STATUS_NAMES.some((name) => normalize(item.name) === normalize(name)),
+    );
 
   if (!status) {
     throw new Error("No encontré la etapa Leads Entrantes.");
   }
 
-  const leadFieldsBody = (await kommoFetch("/leads/custom_fields?limit=250")) as {
-    _embedded?: { custom_fields?: KommoField[] };
-  };
-  const contactFieldsBody = (await kommoFetch(
-    "/contacts/custom_fields?limit=250",
-  )) as {
-    _embedded?: { custom_fields?: KommoField[] };
-  };
-
-  const leadFields = leadFieldsBody._embedded?.custom_fields || [];
-  const contactFields = contactFieldsBody._embedded?.custom_fields || [];
+  const leadFields = await loadFields("leads");
+  const contactFields = await loadFields("contacts");
 
   const semana = findField(leadFields, ["Semana"]);
   const phone =
@@ -175,6 +213,7 @@ export async function loadFieldMap(): Promise<FieldMap> {
   return {
     pipelineId: pipeline.id,
     statusId: status.id,
+    incoming: status.type === INCOMING_STATUS_TYPE,
     semanaFieldId: semana!.id,
     phoneFieldId: phone!.id,
     phoneEnum: phoneEnum(phone!),
@@ -185,18 +224,27 @@ export async function loadFieldMap(): Promise<FieldMap> {
       observaciones: observaciones!.id,
       zona: zona!.id,
     },
-  };
-}
-
-function fieldValue(fieldId: number, value: string, extra?: Record<string, string | number>) {
-  return {
-    field_id: fieldId,
-    values: [{ value, ...extra }],
+    fieldTypes: Object.fromEntries(
+      [...leadFields, ...contactFields].map((field) => [field.id, field.type || ""]),
+    ),
   };
 }
 
 export function leadPayload(row: TurnoRow, map: FieldMap) {
   const contactFields = [];
+
+  function fieldValue(
+    fieldId: number,
+    value: string,
+    extra?: Record<string, string | number>,
+  ) {
+    const format =
+      extra ||
+      (map.fieldTypes[fieldId] === "smart_address"
+        ? { enum_code: "address_line_1" }
+        : {});
+    return { field_id: fieldId, values: [{ value, ...format }] };
+  }
 
   if (row.telefono) {
     contactFields.push(
@@ -218,7 +266,20 @@ export function leadPayload(row: TurnoRow, map: FieldMap) {
   const lead: Record<string, unknown> = {
     pipeline_id: map.pipelineId,
     status_id: map.statusId,
+    request_id: String(row.rowNumber),
     _embedded: {
+      // Kommo only accepts the Leads Entrantes stage with this metadata.
+      ...(map.incoming
+        ? {
+            metadata: {
+              category: "forms",
+              form_id: "carga-masiva-turnos",
+              form_name: "Carga masiva de turnos",
+              form_page: FORM_PAGE,
+              form_sent_at: Math.floor(Date.now() / 1000),
+            },
+          }
+        : {}),
       contacts: [
         {
           name: row.nombre,
@@ -260,7 +321,10 @@ export async function createLeads(rows: TurnoRow[]) {
     }[];
 
     batch.forEach((row, batchIndex) => {
-      const created = response[batchIndex];
+      const created =
+        response.find((item) =>
+          [item.request_id].flat().map(String).includes(String(row.rowNumber)),
+        ) || response[batchIndex];
       if (!created) {
         results.push({
           rowNumber: row.rowNumber,
